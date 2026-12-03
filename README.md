@@ -1,5 +1,7 @@
 # NeuroMESA-Net
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24787470.svg)](https://doi.org/10.5281/zenodo.24787470)
+
 **Neurodegenerative Multimodal Explainable Survival-Aware Attention Network** for joint four-class
 diagnosis (CN / MCI / AD / PD) and censoring-aware progression prediction (CN → MCI, MCI → AD,
 early PD → advanced PD) from structural MRI, PET / DaTscan SPECT, clinical variables, fluid and
