@@ -30,7 +30,7 @@ cd NeuroMESA-Net
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
-pytest -q            # software tests on random tensors (no real data needed)
+pytest -q            
 ```
 
 Tested with Python 3.10–3.12 and PyTorch ≥ 2.1. Training was designed for one NVIDIA A100 (40 GB).
@@ -124,11 +124,3 @@ data/                       raw/ processed/ manifests/ (not distributed)
 outputs/                    run results
 ```
 
-## 7. Pretrained imaging weights (optional)
-
-Download `resnet_18_23dataset.pth` from MedicalNet and set
-`model.pretrained_imaging_weights` in the configuration.
-
-## 8. License
-
-MIT (see `LICENSE`). Dataset terms of ADNI, PPMI and OASIS-3 apply to all derived data.
