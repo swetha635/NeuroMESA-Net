@@ -17,9 +17,6 @@ Cognitive ► MLP ───────┘                                      
                                            diagnosis head (softmax)          Cox head (one risk per endpoint)
 ```
 
-Objective: `L = λ1·CE + λ2·Cox partial likelihood + λ3·‖W‖²` with λ = (1.0, 0.5, 1e-4).
-Explanations (SHAP, Grad-CAM, attention) are computed post hoc and do not change predictions.
-
 ---
 
 ## 1. Installation
