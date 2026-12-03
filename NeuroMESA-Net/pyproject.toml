@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuromesa"
+version = "1.0.0"
+description = "NeuroMESA-Net: multimodal explainable survival-aware attention network for AD/PD diagnosis and progression"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["neuromesa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

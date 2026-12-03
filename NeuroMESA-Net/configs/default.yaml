@@ -1,0 +1,74 @@
+# NeuroMESA-Net default configuration
+seed: 42
+device: cuda            # falls back to cpu if CUDA is unavailable
+output_dir: outputs
+
+data:
+  manifest_dir: data/manifests        # one CSV per cohort, built by scripts/prepare_cohorts.py
+  processed_dir: data/processed       # preprocessed .npy volumes
+  development_cohorts: [ADNI, PPMI]
+  external_cohorts: [OASIS3]
+  classes: [CN, MCI, AD, PD]
+  image_shape: [128, 128, 128]        # voxels after resampling
+  voxel_size_mm: 1.5
+  n_folds: 5
+  validation_fraction: 0.10
+  num_workers: 4
+
+features:
+  clinical: [age, sex, education_years, apoe4_count, mds_updrs_iii, hoehn_yahr_baseline]
+  biomarker: [csf_abeta42, csf_ttau, csf_ptau, csf_asyn, hippocampal_volume, ventricular_volume,
+              meta_roi_suvr, striatal_binding_ratio]
+  cognitive: [mmse, moca, cdr_sb]
+  label_defining: [mmse, moca, cdr_sb, hoehn_yahr_baseline]
+  harmonise: [csf_abeta42, csf_ttau, csf_ptau, csf_asyn, hippocampal_volume, ventricular_volume,
+              meta_roi_suvr, striatal_binding_ratio]
+  harmonise_batch: site
+  harmonise_covariates: [age, sex]
+
+model:
+  embed_dim: 512
+  transformer_layers: 6
+  attention_heads: 8
+  dropout: 0.3
+  tabular_hidden: [256, 512]
+  imaging_backbone: resnet18_3d
+  pretrained_imaging_weights: null    # path to MedicalNet resnet_18_23dataset.pth (optional)
+  use_hybrid_attention: true
+  use_transformer: true
+  use_cross_modal: true
+
+progression:
+  endpoints: [CN_to_MCI, MCI_to_AD, earlyPD_to_advancedPD]
+  horizon_months: 36
+  secondary_horizon_months: 24
+  ibs_range_months: [6, 36]
+  exclude_reverters: true
+
+training:
+  optimizer: adamw
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-2
+  batch_size: 32
+  max_epochs: 100
+  early_stopping_patience: 15
+  modality_dropout: 0.2              # all modalities except MRI
+  lambda_diag: 1.0
+  lambda_prog: 0.5
+  lambda_reg: 1.0e-4
+  amp: true
+
+grid_search:                         # 3 x 2 x 2 x 2 = 24 configurations, identical for every model
+  learning_rate: [1.0e-5, 1.0e-4, 3.0e-4]
+  batch_size: [16, 32]
+  transformer_layers: [4, 6]
+  embed_dim: [256, 512]
+
+evaluation:
+  bootstrap_resamples: 1000
+  alpha: 0.05
+
+explain:
+  shap_background: 100
+  deletion_step: 0.05
+  combined_weights: [0.3333, 0.3333, 0.3334]
